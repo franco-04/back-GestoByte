@@ -108,7 +108,7 @@ export const register = async (req, res) => {
         console.log("📧 Enviando email de activación...");
         
         try {
-          const transporter = nodemailer.createTransporter({
+          const transporter = nodemailer.createTransport({
             service: "Gmail",
             auth: {
               user: process.env.EMAIL_USER,
@@ -285,7 +285,7 @@ export const sendRecoveryCode = async (req, res) => {
     // 🔥 INTENTAR ENVÍO DE EMAIL SOLO SI ESTÁ CONFIGURADO
     if (isEmailConfigured()) {
       try {
-        const transporter = nodemailer.createTransporter({
+        const transporter = nodemailer.createTransport({
           service: "Gmail",
           auth: {
             user: process.env.EMAIL_USER,
